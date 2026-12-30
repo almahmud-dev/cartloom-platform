@@ -1,8 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+
 import Button from "../ui/Button";
 import { register } from "../../services/auth.service";
 
@@ -11,8 +14,10 @@ const inputClass =
 
 export default function RegisterForm() {
   const router = useRouter();
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -45,6 +50,7 @@ export default function RegisterForm() {
           minLength={2}
           required
         />
+
         <input
           className={inputClass}
           type="email"
@@ -53,15 +59,32 @@ export default function RegisterForm() {
           aria-label="Email"
           required
         />
-        <input
-          className={inputClass}
-          type="password"
-          name="password"
-          placeholder="Password (min 8)"
-          aria-label="Password"
-          minLength={8}
-          required
-        />
+
+        <div className="relative">
+          <input
+            className={`${inputClass} pr-12`}
+            type={showPassword ? "text" : "password"}
+            name="password"
+            placeholder="Password (min 8)"
+            aria-label="Password"
+            minLength={8}
+            required
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500 transition-colors hover:text-neutral-800"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+          >
+            {showPassword ? (
+              <FiEyeOff size={20} />
+            ) : (
+              <FiEye size={20} />
+            )}
+          </button>
+        </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
