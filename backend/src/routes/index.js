@@ -2,6 +2,7 @@ const router = require("express").Router();
 const authRoutes = require("../modules/auth/auth.routes");
 const userRoutes = require("../modules/users/user.routes");
 const categoryRoutes = require("../modules/categories/category.routes");
+const brandRoutes = require("../modules/brands/brand.routes");
 
 router.get("/health", (req, res) => {
   res.json({ success: true, message: "CartLoom API is running" });
@@ -10,5 +11,6 @@ router.get("/health", (req, res) => {
 router.use("/auth", authRoutes);
 router.use("/users", userRoutes);
 router.use("/categories", categoryRoutes);
+router.use("/brands", brandRoutes);
 
 module.exports = router;
