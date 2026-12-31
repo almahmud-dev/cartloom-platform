@@ -1,0 +1,15 @@
+export const navigation = [
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Products", href: "/products", permission: "catalog" },
+  { label: "Categories", href: "/categories", permission: "catalog" },
+  { label: "Brands", href: "/brands", permission: "catalog" },
+  { label: "Inventory", href: "/inventory", permission: "inventory" },
+  { label: "Orders", href: "/orders", permission: "orders" },
+  { label: "Customers", href: "/customers", permission: "customers" },
+  { label: "Reviews", href: "/reviews", permission: "reviews" },
+  { label: "Payments", href: "/payments", permission: "payments" },
+  { label: "Coupons", href: "/coupons", permission: "coupons" },
+  { label: "Reports", href: "/reports", permission: "reports" },
+  { label: "Staff", href: "/staff", permission: "staff" },
+  { label: "Settings", href: "/settings", permission: "settings" },
+];
