@@ -77,7 +77,16 @@ export default function CategoriesPage() {
           <tbody>
             {categories.map((category) => (
               <tr key={category._id} className="border-t border-slate-100">
-                <td className="p-3">{category.name}</td>
+                <td className="flex items-center gap-2 p-3">
+                  {category.image && (
+                    <img
+                      src={category.image.url}
+                      alt=""
+                      className="size-8 rounded object-cover"
+                    />
+                  )}
+                  {category.name}
+                </td>
                 <td className="p-3">{parentName(category.parent)}</td>
                 <td className="p-3">
                   <button

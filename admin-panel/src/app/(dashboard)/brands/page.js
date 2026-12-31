@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ImageUpload from "../../../components/forms/ImageUpload";
 import {
   createBrand,
   deleteBrand,
@@ -11,6 +12,8 @@ import {
 export default function BrandsPage() {
   const [brands, setBrands] = useState([]);
   const [name, setName] = useState("");
+  const [image, setImage] = useState(null);
+  const [busy, setBusy] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState("");
 
@@ -35,13 +38,15 @@ export default function BrandsPage() {
 
   function resetForm() {
     setName("");
+    setImage(null);
     setEditingId(null);
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const data = { name, image };
     const saved = await run(() =>
-      editingId ? updateBrand(editingId, { name }) : createBrand({ name }),
+      editingId ? updateBrand(editingId, data) : createBrand(data),
     );
     if (saved) resetForm();
   }
@@ -49,6 +54,7 @@ export default function BrandsPage() {
   function startEdit(brand) {
     setEditingId(brand._id);
     setName(brand.name);
+    setImage(brand.image || null);
   }
 
   function handleDelete(brand) {
@@ -61,7 +67,10 @@ export default function BrandsPage() {
     <main className="space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Brands</h1>
 
-      <form onSubmit={handleSubmit} className="flex flex-wrap gap-2">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-wrap items-center gap-2"
+      >
         <input
           className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
           placeholder="Brand name"
@@ -70,9 +79,11 @@ export default function BrandsPage() {
           minLength={2}
           required
         />
+        <ImageUpload value={image} onChange={setImage} onBusy={setBusy} />
         <button
           type="submit"
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white"
+          disabled={busy}
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white disabled:opacity-60"
         >
           {editingId ? "Update" : "Add brand"}
         </button>
@@ -95,7 +106,16 @@ export default function BrandsPage() {
             key={brand._id}
             className="flex items-center justify-between py-3 text-sm"
           >
-            <span>{brand.name}</span>
+            <span className="flex items-center gap-2">
+              {brand.image && (
+                <img
+                  src={brand.image.url}
+                  alt=""
+                  className="size-8 rounded object-cover"
+                />
+              )}
+              {brand.name}
+            </span>
             <div className="space-x-3">
               <button
                 onClick={() =>
