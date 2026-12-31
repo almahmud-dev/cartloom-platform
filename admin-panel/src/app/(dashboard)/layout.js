@@ -1,16 +1,10 @@
-import Sidebar from "@/components/layouts/Sidebar";
-import Header from "@/components/layouts/Header";
+import DashboardLayout from "../../components/layouts/DashboardLayout";
+import { AuthProvider } from "../../context/AuthContext";
 
-export default function DashboardLayout({ children }) {
+export default function Layout({ children }) {
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Header />
-
-        <main className="flex-1 p-6">{children}</main>
-      </div>
-    </div>
+    <AuthProvider>
+      <DashboardLayout>{children}</DashboardLayout>
+    </AuthProvider>
   );
 }
