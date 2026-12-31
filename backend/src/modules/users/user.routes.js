@@ -2,12 +2,13 @@ const router = require("express").Router();
 const controller = require("./user.controller");
 const auth = require("../../middleware/auth.middleware");
 const authorize = require("../../middleware/authorize.middleware");
-const { ROLES } = require("../../constants/roles");
+const { PERMISSIONS } = require("../../constants/permissions");
+
+const manageStaff = [auth, authorize(PERMISSIONS.STAFF)];
 
 router.get("/me", auth, controller.getMe);
-
-router.get("/", auth, authorize(ROLES.ADMIN), controller.getUsers);
-router.post("/staff", auth, authorize(ROLES.ADMIN), controller.createStaff);
-router.patch("/:id/status", auth, authorize(ROLES.ADMIN), controller.setStatus);
+router.get("/", manageStaff, controller.getUsers);
+router.post("/staff", manageStaff, controller.createStaff);
+router.patch("/:id/status", manageStaff, controller.setStatus);
 
 module.exports = router;

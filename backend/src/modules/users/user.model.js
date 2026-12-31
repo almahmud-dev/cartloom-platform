@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const { ROLES } = require("../../constants/roles");
+const { getPermissions } = require("../../constants/permissions");
 
 const userSchema = new mongoose.Schema(
   {
@@ -40,6 +41,7 @@ userSchema.set("toJSON", {
     delete ret.password;
     delete ret.tokenVersion;
     delete ret.__v;
+    ret.permissions = getPermissions(ret.role);
     return ret;
   },
 });
