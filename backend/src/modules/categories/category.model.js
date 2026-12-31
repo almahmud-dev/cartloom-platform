@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const imageSchema = require("../../utils/imageSchema");
 
 const categorySchema = new mongoose.Schema(
   {
@@ -9,6 +10,7 @@ const categorySchema = new mongoose.Schema(
       ref: "Category",
       default: null,
     },
+    image: { type: imageSchema, default: null },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true },
