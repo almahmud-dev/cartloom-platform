@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Brand = require("./brand.model");
 const slugify = require("../../utils/slugify");
+const { deleteImage } = require("../uploads/upload.service");
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
@@ -18,15 +19,20 @@ const create = (data) => Brand.create({ ...data, slug: slugify(data.name) });
 
 const update = async (id, data) => {
   const brand = await findBrand(id);
+  const oldImage = brand.image?.publicId;
 
   brand.set(data);
   brand.slug = slugify(brand.name);
-  return brand.save();
+  await brand.save();
+
+  if (oldImage !== brand.image?.publicId) await deleteImage(oldImage);
+  return brand;
 };
 
 const remove = async (id) => {
   const brand = await findBrand(id);
   await brand.deleteOne();
+  await deleteImage(brand.image?.publicId);
 };
 
 module.exports = { getAll, getActive, create, update, remove };
