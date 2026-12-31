@@ -1,9 +1,15 @@
 "use client";
 
+import { useState } from "react";
+import ImageUpload from "./ImageUpload";
+
 const inputClass =
   "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm";
 
 export default function CategoryForm({ category, parents, onSave, onCancel }) {
+  const [image, setImage] = useState(category?.image || null);
+  const [busy, setBusy] = useState(false);
+
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -12,12 +18,16 @@ export default function CategoryForm({ category, parents, onSave, onCancel }) {
     const saved = await onSave({
       name: data.name,
       parent: data.parent || null,
+      image,
     });
-    if (saved) form.reset();
+    if (saved) {
+      form.reset();
+      setImage(null);
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-wrap gap-2">
+    <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2">
       <input
         className={inputClass}
         name="name"
@@ -42,9 +52,12 @@ export default function CategoryForm({ category, parents, onSave, onCancel }) {
           ))}
       </select>
 
+      <ImageUpload value={image} onChange={setImage} onBusy={setBusy} />
+
       <button
         type="submit"
-        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white"
+        disabled={busy}
+        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white disabled:opacity-60"
       >
         {category ? "Update" : "Add category"}
       </button>
