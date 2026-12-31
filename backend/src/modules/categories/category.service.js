@@ -1,16 +1,12 @@
 const mongoose = require("mongoose");
 const Category = require("./category.model");
+const slugify = require("../../utils/slugify");
+const { deleteImage } = require("../uploads/upload.service");
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-const makeSlug = (name, parent) => {
-  const slug = name
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
-    .replace(/^-|-$/g, "");
-
-  return parent ? `${parent.slug}-${slug}` : slug;
-};
+const makeSlug = (name, parent) =>
+  parent ? `${parent.slug}-${slugify(name)}` : slugify(name);
 
 const findCategory = async (id) => {
   const category =
@@ -35,7 +31,6 @@ const getActive = async () => {
   const categories = await Category.find({ isActive: true }).sort({ name: 1 });
   const activeIds = new Set(categories.map((c) => c.id));
 
-  // parent bondho thakle tar subcategory o dekhabo na
   return categories.filter((c) => !c.parent || activeIds.has(String(c.parent)));
 };
 
@@ -46,6 +41,7 @@ const create = async (data) => {
 
 const update = async (id, data) => {
   const category = await findCategory(id);
+  const oldImage = category.image?.publicId;
   const parentId = data.parent === undefined ? category.parent : data.parent;
 
   if (parentId) {
@@ -61,7 +57,10 @@ const update = async (id, data) => {
 
   category.set(data);
   category.slug = makeSlug(category.name, parent);
-  return category.save();
+  await category.save();
+
+  if (oldImage !== category.image?.publicId) await deleteImage(oldImage);
+  return category;
 };
 
 const remove = async (id) => {
@@ -72,6 +71,7 @@ const remove = async (id) => {
   }
 
   await category.deleteOne();
+  await deleteImage(category.image?.publicId);
 };
 
 module.exports = { getAll, getActive, create, update, remove };
