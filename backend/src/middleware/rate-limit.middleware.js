@@ -7,7 +7,7 @@ const options = {
   message: { success: false, message: "Too many requests, try again later." },
 };
 
-const apiLimiter = rateLimit({ ...options, limit: 200 });
+const apiLimiter = rateLimit({ ...options, limit: 1000 });
 
 const authLimiter = rateLimit({
   ...options,
