@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Brand = require("./brand.model");
+const Product = require("../products/product.model");
 const slugify = require("../../utils/slugify");
 const { deleteImage } = require("../uploads/upload.service");
 
@@ -31,6 +32,9 @@ const update = async (id, data) => {
 
 const remove = async (id) => {
   const brand = await findBrand(id);
+  if (await Product.exists({ brand: brand._id })) {
+  throw fail(400, "Ei brand er product ache");
+}
   await brand.deleteOne();
   await deleteImage(brand.image?.publicId);
 };

@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Category = require("./category.model");
+const Product = require("../products/product.model");
 const slugify = require("../../utils/slugify");
 const { deleteImage } = require("../uploads/upload.service");
 
@@ -68,6 +69,9 @@ const remove = async (id) => {
 
   if (await Category.exists({ parent: category._id })) {
     throw fail(400, "Age subcategory gula delete koro");
+  }
+  if (await Product.exists({ category: category._id })) {
+    throw fail(400, "Ei category te product ache");
   }
 
   await category.deleteOne();
