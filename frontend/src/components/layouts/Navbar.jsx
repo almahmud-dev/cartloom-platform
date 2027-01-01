@@ -10,7 +10,7 @@ export default function Navbar() {
 
         <form
           action="/search"
-          className="order-last w-full sm:order-none sm:w-auto sm:flex-1"
+          className="order-last w-full sm:order-0 sm:w-auto sm:flex-1"
         >
           <input
             name="search"

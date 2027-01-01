@@ -1,9 +1,7 @@
-import React from 'react'
-
-function Footer() {
+export default function Footer() {
   return (
-    <div>Footer</div>
-  )
+    <footer className="mt-12 border-t border-neutral-200 p-6 text-center text-sm text-neutral-500">
+      © {new Date().getFullYear()} CartLoom
+    </footer>
+  );
 }
-
-export default Footer
