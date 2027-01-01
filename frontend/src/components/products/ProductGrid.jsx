@@ -1,9 +1,14 @@
-import React from 'react'
+import ProductCard from "./ProductCard";
 
-function ProductGrid() {
+export default function ProductGrid({ products }) {
+  if (products.length === 0)
+    return <p className="py-8 text-neutral-500">No products found.</p>;
+
   return (
-    <div>ProductGrid</div>
-  )
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {products.map((product) => (
+        <ProductCard key={product._id} product={product} />
+      ))}
+    </div>
+  );
 }
-
-export default ProductGrid
