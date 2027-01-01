@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCategories } from "../../../services/category.service";
+import { getProductStats } from "../../../services/product.service";
 import { useAuth } from "../../../context/AuthContext";
 
 const cards = [
@@ -12,9 +12,9 @@ const cards = [
     permission: "reports",
   },
   { label: "Categories", key: "categories", color: "bg-yellow-50" },
-  { label: "Total Products", value: 0, color: "bg-orange-50" },
-  { label: "In Stock", value: 0, color: "bg-teal-50" },
-  { label: "Out of Stock", value: 0, color: "bg-rose-50" },
+  { label: "Total Products", key: "products", color: "bg-orange-50" },
+  { label: "In Stock", key: "inStock", color: "bg-teal-50" },
+  { label: "Out of Stock", key: "outOfStock", color: "bg-rose-50" },
   { label: "Waiting for Confirmation", value: 0, color: "bg-amber-50" },
   { label: "Processing Orders", value: 0, color: "bg-sky-50" },
   { label: "Ready for Delivery", value: 0, color: "bg-lime-50" },
@@ -40,12 +40,12 @@ function Panel({ title, children }) {
 
 export default function DashboardPage() {
   const { can } = useAuth();
-  const [counts, setCounts] = useState({ categories: "..." });
+  const [counts, setCounts] = useState({});
 
   useEffect(() => {
-    getCategories()
-      .then((res) => setCounts({ categories: res.data.length }))
-      .catch(() => setCounts({ categories: "-" }));
+    getProductStats()
+      .then((res) => setCounts(res.data))
+      .catch(() => setCounts({}));
   }, []);
 
   return (
@@ -58,7 +58,7 @@ export default function DashboardPage() {
           .map((card) => (
             <div key={card.label} className={`rounded-xl p-4 ${card.color}`}>
               <p className="text-2xl font-semibold">
-                {card.key ? counts[card.key] : card.value}
+                {card.key ? (counts[card.key] ?? "-") : card.value}
               </p>
               <p className="text-xs text-slate-500">{card.label}</p>
             </div>
