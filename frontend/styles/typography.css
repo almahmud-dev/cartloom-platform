@@ -1,0 +1,11 @@
+@layer components {
+  .heading-hero {
+    @apply text-4xl font-extrabold tracking-tight text-ink md:text-6xl;
+  }
+  .heading-section {
+    @apply text-xl font-bold text-ink md:text-2xl;
+  }
+  .text-body {
+    @apply text-base leading-relaxed text-muted;
+  }
+}
